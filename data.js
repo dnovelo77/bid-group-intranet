@@ -161,10 +161,66 @@ const RESOURCES = [
 ];
 
 const KUDOS = [
-  { id: 1, from: "Sofía Elizondo Marín", to: "Diego Aranda Castillo", message: "¡Muchas gracias por resolver el incidente de producción anoche antes de que los clientes lo notaran!", date: "2026-07-02" },
-  { id: 2, from: "Rodrigo Salcedo Peña", to: "Camila Restrepo Vidal", message: "¡Felicidades por cerrar la cuenta institucional más grande del semestre! Tu preparación marcó la diferencia.", date: "2026-06-30" },
-  { id: 3, from: "Ricardo Montemayor Luna", to: "Andrés Quintero Beltrán", message: "Gracias por llevar a cabo una semana de incorporación tan fluida para los nuevos ingresos, los comentarios han sido excelentes.", date: "2026-06-24" },
-  { id: 4, from: "Daniela Reyes Molina", to: "Valentina Nájera Ochoa", message: "Un reconocimiento por mentorear a dos becarios este verano además de tu carga de trabajo habitual. Muy apreciado.", date: "2026-06-19" },
+  {
+    id: 1, from: "Sofía Elizondo Marín", to: "Diego Aranda Castillo",
+    message: "¡Muchas gracias por resolver el incidente de producción anoche antes de que los clientes lo notaran!",
+    date: "2026-07-02",
+    portrait: "https://i.pravatar.cc/300?img=12",
+    reactions: {
+      heart: { count: 9, reactedByMe: false, people: ["Liam", "Grace"] },
+      thumbsup: { count: 4, reactedByMe: false, people: ["Mauricio Bravo Serrano"] },
+    },
+  },
+  {
+    id: 2, from: "Rodrigo Salcedo Peña", to: "Camila Restrepo Vidal",
+    message: "¡Felicidades por cerrar la cuenta institucional más grande del semestre! Tu preparación marcó la diferencia.",
+    date: "2026-06-30",
+    portrait: "https://i.pravatar.cc/300?img=47",
+    reactions: {
+      heart: { count: 15, reactedByMe: false, people: ["Alejandra Ibarra Torres", "Rodrigo Salcedo Peña"] },
+      thumbsup: { count: 11, reactedByMe: false, people: ["Emilio Duarte Rangel"] },
+    },
+  },
+  {
+    id: 3, from: "Ricardo Montemayor Luna", to: "Andrés Quintero Beltrán",
+    message: "Gracias por llevar a cabo una semana de incorporación tan fluida para los nuevos ingresos, los comentarios han sido excelentes.",
+    date: "2026-06-24",
+    portrait: "https://i.pravatar.cc/300?img=33",
+    reactions: {
+      heart: { count: 7, reactedByMe: false, people: ["Sofía Elizondo Marín"] },
+      thumbsup: { count: 5, reactedByMe: false, people: ["Camila Restrepo Vidal", "Isabel Cortés Delgado"] },
+    },
+  },
+  {
+    id: 4, from: "Daniela Reyes Molina", to: "Valentina Nájera Ochoa",
+    message: "Un reconocimiento por mentorear a dos becarios este verano además de tu carga de trabajo habitual. Muy apreciado.",
+    date: "2026-06-19",
+    portrait: "https://i.pravatar.cc/300?img=44",
+    reactions: {
+      heart: { count: 12, reactedByMe: false, people: ["Diego Aranda Castillo", "Sofía Elizondo Marín"] },
+      thumbsup: { count: 6, reactedByMe: false, people: ["Isabel Cortés Delgado"] },
+    },
+  },
+  {
+    id: 5, from: "Ricardo Montemayor Luna", to: "Javier Peralta Nieto",
+    message: "¡Felicidades a Javier por ganar la carrera de 10K representando a BID Group en el torneo interempresarial! Un gran ejemplo de disciplina y espíritu de equipo.",
+    date: "2026-06-14",
+    image: "https://loremflickr.com/800/420/marathon,runner?lock=21",
+    reactions: {
+      heart: { count: 34, reactedByMe: false, people: ["Alejandra Ibarra Torres", "Patricia Solano Vega"] },
+      thumbsup: { count: 22, reactedByMe: false, people: ["Fernanda Camacho Ruiz", "Héctor Villanueva Cruz"] },
+    },
+  },
+  {
+    id: 6, from: "Alejandra Ibarra Torres", to: "Patricia Solano Vega",
+    message: "En representación de BID Construcción, Patricia recibió el Premio a la Innovación en Construcción por el proyecto del corredor carretero. ¡Enhorabuena por este reconocimiento a todo su equipo!",
+    date: "2026-06-08",
+    image: "https://loremflickr.com/800/420/award,trophy,ceremony?lock=8",
+    reactions: {
+      heart: { count: 41, reactedByMe: false, people: ["Emilio Duarte Rangel", "Rodrigo Salcedo Peña"] },
+      thumbsup: { count: 18, reactedByMe: false, people: ["Daniela Reyes Molina"] },
+    },
+  },
 ];
 
 // ---------- Funcionalidad estilo Viva Engage ----------

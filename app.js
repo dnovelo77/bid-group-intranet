@@ -685,18 +685,57 @@ function ResourcesPage() {
 }
 
 // ---------- RECONOCIMIENTOS ----------
+const REACTION_TYPES = [
+  { key: "heart", icon: "❤️" },
+  { key: "thumbsup", icon: "👍" },
+];
+
+function emptyReactions() {
+  return {
+    heart: { count: 0, reactedByMe: false, people: [] },
+    thumbsup: { count: 0, reactedByMe: false, people: [] },
+  };
+}
+
+function reactionLine(reaction) {
+  if (reaction.count === 0) return null;
+  const names = reaction.reactedByMe ? ["Tú", ...reaction.people] : reaction.people;
+  const shown = names.slice(0, 2);
+  const remaining = reaction.count - shown.length;
+  return shown.join(", ") + (remaining > 0 ? ` y ${remaining} más` : "");
+}
+
 function RecognitionPage() {
   const [kudos, setKudos] = useState(KUDOS);
-  const [form, setForm] = useState({ to: EMPLOYEES[0].name, message: "" });
+  const [form, setForm] = useState({ to: EMPLOYEES[0].name, message: "", photo: null });
 
   function submit(e) {
     e.preventDefault();
     if (!form.message) return;
     setKudos([
-      { id: Date.now(), from: CURRENT_USER.name, to: form.to, message: form.message, date: new Date().toISOString().slice(0, 10) },
+      {
+        id: Date.now(), from: CURRENT_USER.name, to: form.to, message: form.message,
+        date: new Date().toISOString().slice(0, 10),
+        image: form.photo, reactions: emptyReactions(),
+      },
       ...kudos,
     ]);
-    setForm({ ...form, message: "" });
+    setForm({ to: form.to, message: "", photo: null });
+  }
+
+  function handlePhotoChange(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    setForm({ ...form, photo: URL.createObjectURL(file) });
+  }
+
+  function toggleReaction(kudoId, type) {
+    setKudos(kudos.map((k) => {
+      if (k.id !== kudoId) return k;
+      const r = k.reactions[type];
+      const reactedByMe = !r.reactedByMe;
+      return { ...k, reactions: { ...k.reactions, [type]: { ...r, reactedByMe, count: r.count + (reactedByMe ? 1 : -1) } } };
+    }));
   }
 
   return (
@@ -725,17 +764,51 @@ function RecognitionPage() {
                 placeholder="¿Qué hizo bien esta persona?"
               />
             </label>
+            <label>
+              Foto (opcional)
+              <input type="file" accept="image/*" onChange={handlePhotoChange} />
+            </label>
+            {form.photo && (
+              <div className="photo-preview">
+                <img src={form.photo} alt="Vista previa" />
+                <button type="button" className="btn-secondary" onClick={() => setForm({ ...form, photo: null })}>Quitar foto</button>
+              </div>
+            )}
             <button type="submit" className="btn-primary">Publicar Reconocimiento</button>
           </form>
         </Card>
 
         <Card title="Reconocimientos Recientes" className="span-2">
           {kudos.map((k) => (
-            <div key={k.id} className="kudo-row">
-              <Avatar name={k.from} size={36} />
-              <div>
-                <div><b>{k.from}</b> → <b>{k.to}</b> <span className="muted small">{k.date}</span></div>
-                <div className="muted">{k.message}</div>
+            <div key={k.id} className="kudo-card">
+              <div className="kudo-row">
+                {k.portrait ? (
+                  <img className="kudo-portrait" src={k.portrait} alt={k.to} />
+                ) : (
+                  <Avatar name={k.from} size={36} />
+                )}
+                <div>
+                  <div><b>{k.from}</b> → <b>{k.to}</b> <span className="muted small">{k.date}</span></div>
+                  <div className="muted">{k.message}</div>
+                </div>
+              </div>
+              {k.image && <img className="kudo-photo" src={k.image} alt={`Logro de ${k.to}`} />}
+              <div className="reaction-row">
+                {REACTION_TYPES.map((rt) => {
+                  const r = k.reactions[rt.key];
+                  return (
+                    <button
+                      key={rt.key}
+                      className={"reaction-btn " + (r.reactedByMe ? "reacted" : "")}
+                      onClick={() => toggleReaction(k.id, rt.key)}
+                    >
+                      {rt.icon} {r.count}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="muted small reaction-people">
+                {REACTION_TYPES.map((rt) => reactionLine(k.reactions[rt.key])).filter(Boolean).join(" · ")}
               </div>
             </div>
           ))}
