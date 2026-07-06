@@ -75,7 +75,7 @@ function HomePage() {
     <div className="page">
       <div className="page-header">
         <h1>Qué bueno verte, {CURRENT_USER.name.split(" ")[0]} 👋</h1>
-        <p className="muted">Esto es lo que está pasando hoy en Bid Group.</p>
+        <p className="muted">Esto es lo que está pasando hoy en BID Group.</p>
       </div>
 
       <div className="home-grid">
@@ -369,7 +369,7 @@ function DirectoryPage({ param }) {
     <div className="page">
       <div className="page-header">
         <h1>Directorio de Empleados</h1>
-        <p className="muted">{EMPLOYEES.length} personas en 6 departamentos</p>
+        <p className="muted">{EMPLOYEES.length} personas en {new Set(EMPLOYEES.map((e) => e.dept)).size} unidades de negocio</p>
       </div>
       <input
         className="search-input"
@@ -400,6 +400,7 @@ function NewsPage({ param }) {
     return (
       <div className="page narrow">
         <a className="link-more" onClick={() => navigate("news")}>← Volver a noticias</a>
+        {post.image && <img className="news-hero" src={post.image} alt={post.title} />}
         <Badge>{post.category}</Badge>
         <h1>{post.title}</h1>
         <p className="muted small">Por {post.author} · {post.date}</p>
@@ -411,11 +412,12 @@ function NewsPage({ param }) {
     <div className="page">
       <div className="page-header">
         <h1>Noticias de la Empresa</h1>
-        <p className="muted">Anuncios de toda la organización Bid Group</p>
+        <p className="muted">Anuncios de toda la organización BID Group</p>
       </div>
       {NEWS.map((n) => (
         <Card key={n.id} className="news-card">
-          <div className="list-row" onClick={() => navigate(`news/${n.id}`)}>
+          <div className="list-row news-row" onClick={() => navigate(`news/${n.id}`)}>
+            {n.image && <img className="news-thumb" src={n.image} alt={n.title} />}
             <div>
               <Badge>{n.category}</Badge>
               <div className="list-row-title" style={{ marginTop: 6 }}>{n.title}</div>
@@ -859,8 +861,8 @@ function App() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand">
-          <span className="brand-mark">BG</span>
-          <span>Bid Group</span>
+          <span className="brand-mark">BID</span>
+          <span>BID Group</span>
         </div>
         <nav>
           {NAV_ITEMS.map((item) => (
